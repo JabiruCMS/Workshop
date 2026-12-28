@@ -20,6 +20,9 @@
     "issues": "https://github.com/AsgardCms/Platform/issues",
     "source": "https://github.com/AsgardCms/Workshop"
   },
+  "conflict": {
+    "jabirucms/translation-module": "<13.1"
+  },
   "require": {
     "composer/installers": "^2.0",
     "symfony/yaml": "^7.0|^8.0"
