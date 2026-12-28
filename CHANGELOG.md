@@ -1,11 +1,14 @@
 # Workshop Module
 
+## v13.1.1 (2026-12-28)
+ * [REMOVED] the Composer `conflict` rule against older Translation modules: modules do not constrain each other
+
 ## v13.1 (2026-12-28)
  * [FEATURE] component reference page (Workshop > Components): the parts module pages are built from, each with its markup
  * [FEATURE] the version of a module or theme is the release Composer installed, with the commit that is running; their pages show `CHANGELOG.md`
  * [FEATURE] the version in the footer is the project's own (its `CHANGELOG.md` and commit) and links to the project's changelog page
  * translations live in the module itself (they were in the Translation module); Czech added
- * needs the Translation module v13.1 or newer (Composer refuses an older one): that release no longer carries this module's translations
+ * update together with the Translation module v13.1: that release no longer carries this module's translations
  * [REMOVED] `changelog.yml` is no longer read
 
 ## v13.0 (2026-12-06)
