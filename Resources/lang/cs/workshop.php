@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title'   => 'Dílna',
+    'title'   => 'Konfigurace',
     'modules' => 'Moduly',
     'themes' => 'Šablony',
     'components' => 'Komponenty',
