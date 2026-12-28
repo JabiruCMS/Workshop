@@ -42,5 +42,12 @@ $router->group(
             'uses' => 'ThemesController@show',
             'middleware' => 'can:workshop.themes.show',
         ]);
+
+        // The component reference shows how the current admin theme draws things, so it goes with the themes' permission.
+        $router->get('components', [
+            'as' => 'admin.workshop.components.index',
+            'uses' => 'ComponentsController@index',
+            'middleware' => 'can:workshop.themes.index',
+        ]);
     }
 );

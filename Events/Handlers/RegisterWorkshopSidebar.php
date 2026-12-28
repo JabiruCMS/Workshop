@@ -37,6 +37,14 @@ class RegisterWorkshopSidebar extends AbstractAdminSidebar
                     $this->auth->hasAccess('workshop.themes.index')
                 );
             });
+            $group->item(trans('workshop::workshop.components'), function (Item $item) {
+                $item->icon('fa fa-puzzle-piece');
+                $item->weight(50);
+                $item->route('admin.workshop.components.index');
+                $item->authorize(
+                    $this->auth->hasAccess('workshop.themes.index')
+                );
+            });
         });
 
         return $menu;
