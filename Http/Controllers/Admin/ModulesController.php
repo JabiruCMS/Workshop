@@ -7,28 +7,18 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\View;
 use Modules\Core\Http\Controllers\Admin\AdminBaseController;
-use Modules\Workshop\Manager\ModuleManager;
+use Modules\Workshop\Manager\ReleaseInfo;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Module;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 class ModulesController extends AdminBaseController
 {
-    /**
-     * @var ModuleManager
-     */
-    private $moduleManager;
-    /**
-     * @var RepositoryInterface
-     */
-    private $modules;
-
-    public function __construct(ModuleManager $moduleManager, RepositoryInterface $modules)
-    {
+    public function __construct(
+        private readonly RepositoryInterface $modules,
+        private readonly ReleaseInfo $releases
+    ) {
         parent::__construct();
-
-        $this->moduleManager = $moduleManager;
-        $this->modules = $modules;
     }
 
     /**
@@ -49,7 +39,8 @@ class ModulesController extends AdminBaseController
      */
     public function show(Module $module)
     {
-        $changelog = $this->moduleManager->changelogFor($module);
+        // the module's CHANGELOG.md as HTML, null when it has none
+        $changelog = $this->releases->changelog($module->getPath());
 
         return view('workshop::admin.modules.show', compact('module', 'changelog'));
     }

@@ -28,6 +28,7 @@ return [
     'module disabled' => 'Module disabled.',
     'module cannot be disabled' => 'This is a core module, it can not be disabled.',
     'changelog' => 'Changelog',
+    'no changelog' => 'There is no CHANGELOG.md here yet.',
     'added' => 'Added',
     'changed' => 'Changed',
     'removed' => 'Removed',

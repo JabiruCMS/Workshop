@@ -81,23 +81,21 @@
             </div>
         </div>
     </div>
-    <?php if (!empty($changelog) && count($changelog['versions'])): ?>
     <div class="row">
         <div class="col-md-12">
             <div class="box box-primary">
-                <div class="box-header">
+                <div class="box-header with-border">
                     <h3 class="box-title"><i class="fa fa-bars"></i> {{ trans('workshop::modules.changelog')}}</h3>
                     <div class="box-tools pull-right">
                         <button class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
                     </div>
                 </div>
                 <div class="box-body">
-                    @include('workshop::admin.modules.partials.changelog')
+                    @include('workshop::admin.partials.changelog')
                 </div>
             </div>
         </div>
     </div>
-    <?php endif; ?>
 @stop
 
 @push('js-stack')

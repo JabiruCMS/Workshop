@@ -4,11 +4,9 @@ namespace Modules\Workshop\Manager;
 
 use Illuminate\Config\Repository as Config;
 use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Module;
-use Symfony\Component\Yaml\Parser;
 
 class ModuleManager
 {
@@ -127,36 +125,5 @@ class ModuleManager
             $module = $this->module->get($moduleToEnable);
             $module->enable();
         }
-    }
-
-    /**
-     * Get the changelog for the given module
-     * @param Module $module
-     * @return array
-     */
-    public function changelogFor(Module $module)
-    {
-        $path = $module->getPath() . '/changelog.yml';
-        if (! $this->finder->isFile($path)) {
-            return [];
-        }
-
-        $yamlParser = new Parser();
-
-        $changelog = $yamlParser->parse(file_get_contents($path));
-
-        $changelog['versions'] = $this->limitLastVersionsAmount(Arr::get($changelog, 'versions', []));
-
-        return $changelog;
-    }
-
-    /**
-     * Limit the versions to the last 5
-     * @param array $versions
-     * @return array
-     */
-    private function limitLastVersionsAmount(array $versions)
-    {
-        return array_slice($versions, 0, 5);
     }
 }

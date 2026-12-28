@@ -28,6 +28,7 @@ return [
     'module disabled' => 'Modul byl vypnut.',
     'module cannot be disabled' => 'Toto je základní modul, nelze ho vypnout.',
     'changelog' => 'Seznam změn',
+    'no changelog' => 'Zatím zde není žádný CHANGELOG.md.',
     'added' => 'Přidáno',
     'changed' => 'Změněno',
     'removed' => 'Odebráno',

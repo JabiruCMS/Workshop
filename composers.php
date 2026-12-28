@@ -7,3 +7,5 @@ view()->composer(
     ],
     'Modules\Workshop\Composers\MigrateViewComposer'
 );
+
+view()->composer('partials.footer', \Modules\Workshop\Composers\PlatformVersionViewComposer::class);

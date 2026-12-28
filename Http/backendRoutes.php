@@ -43,6 +43,13 @@ $router->group(
             'middleware' => 'can:workshop.themes.show',
         ]);
 
+        // The project's own changelog. The version in the footer links here, so it goes with the modules' list.
+        $router->get('changelog', [
+            'as' => 'admin.workshop.changelog.index',
+            'uses' => 'ChangelogController@index',
+            'middleware' => 'can:workshop.modules.index',
+        ]);
+
         // The component reference shows how the current admin theme draws things, so it goes with the themes' permission.
         $router->get('components', [
             'as' => 'admin.workshop.components.index',
