@@ -228,7 +228,6 @@ class ModuleScaffold
 
         $moduleJson = $this->loadProviders($moduleJson);
         $moduleJson = $this->setModuleOrderOrder($moduleJson);
-        $moduleJson = $this->setModuleVersion($moduleJson);
 
         $this->finder->put($this->getModulesPath('module.json'), $moduleJson);
     }
@@ -259,16 +258,6 @@ JSON;
     private function setModuleOrderOrder($content)
     {
         return str_replace('"priority": 0,', '"priority": 1,', $content);
-    }
-
-    /**
-     * Set the module version to 1.0.0 by default
-     * @param string $content
-     * @return string
-     */
-    private function setModuleVersion($content)
-    {
-        return str_replace("\"description\"", "\"version\": \"1.0.0\",\n\t\"description\"", $content);
     }
 
     /**
